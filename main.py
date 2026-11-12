@@ -1,4 +1,3 @@
-
 import os
 import logging
 from contextlib import asynccontextmanager
@@ -202,10 +201,17 @@ async def ask_openrouter(chat_id: str, user_text: str) -> str:
         "content": user_text
     })
 
+    # منع الأحرف العربية أو غير ASCII في ترويسات HTTP
+    safe_referer = (
+        PUBLIC_URL
+        if PUBLIC_URL.isascii()
+        else "https://example.com"
+    )
+
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json",
-        "HTTP-Referer": PUBLIC_URL or "https://example.com",
+        "HTTP-Referer": safe_referer or "https://example.com",
         "X-Title": "Rafiq AI"
     }
 
